@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piyush Sanjay Gupta</title>
+<meta name="description" content="Piyush Sanjay Gupta: backend engineer building and deploying production software with Node.js, TypeScript, PostgreSQL and AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lilita+One&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal portfolio, confident and a little playful, like a well-made product
+   IDEA   a printed production label: the engineer as a shipped, tracked parcel
+   PICTURE the flip-able label card in the hero; isometric voxel scenes for the shared backend and the career climb
+   COLOUR warm near-black ground, cream paper, sticker yellow / pink / cyan
+   TYPE   Archivo Black for the label name, Outfit for headings and text, Lilita One stickers, JetBrains Mono for label fields
+   LAYOUT laptop: label left, intro and wins right; phone: label, then intro, then buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ecd6,#120f0d);--ink:light-dark(#1a1714,#f3ecd6);--dim:light-dark(#5b5246,#a89d88);
+--card:light-dark(#fffaf0,#1c1815);--line:light-dark(#d9cfb6,#2e2822);
+--acc:light-dark(#9a6b00,#f5c84b);--paper:#f6efdc;--pink:#f29bb4;--yel:#f5c84b;--cyan:#5fd0e8;--cream:#efe6cf;--dark:#1a1714}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--yel);color:var(--dark);display:grid;place-items:center;font:28px/1 "Lilita One",sans-serif;text-decoration:none;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--ink)}
+.links{display:flex;gap:26px;font:14px "JetBrains Mono",monospace}
+.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1;text-decoration:underline}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:14px "JetBrains Mono",monospace;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+@media(max-width:720px){.links{display:none;position:absolute;top:64px;right:16px;left:16px;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}.links.open{display:flex}.links a{padding:12px 14px}.menu{display:block}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,6vw,80px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.flip{perspective:1600px;cursor:pointer;border:0;background:none;padding:0;text-align:left;color:inherit;width:100%;font:inherit}
+.flip:focus-visible{outline:3px solid var(--yel);outline-offset:6px;border-radius:14px}
+.inner{position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;transform:rotate(-1.5deg)}
+.flip.on .inner{transform:rotateY(180deg) rotate(1.5deg)}
+.face{background:var(--paper);color:var(--dark);border-radius:12px;border:2px solid var(--dark);box-shadow:8px 8px 0 #000;backface-visibility:hidden}
+.back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column}
+.strip{background:var(--dark);color:var(--paper);font:600 13px "JetBrains Mono",monospace;padding:10px 16px;border-radius:9px 9px 0 0;display:flex;justify-content:space-between;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-bottom:2px solid var(--dark)}
+.cell{padding:12px 16px}.cell+.cell{border-left:2px solid var(--dark)}
+.k{font:600 13px "JetBrains Mono",monospace;color:#6b6152}
+.v{font-weight:700;font-size:17px;line-height:1.3}
+.name{font:clamp(34px,5.4vw,58px)/1 "Archivo Black",Impact,sans-serif;letter-spacing:-.02em;margin:4px 0 6px}
+.role{font-weight:600;font-size:16px}
+.inc{padding:12px 16px 4px}
+.item{display:grid;grid-template-columns:24px 118px minmax(0,1fr);gap:12px;align-items:center;margin:9px 0}
+.box{width:22px;height:22px;border:2px solid var(--dark);border-radius:4px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.stk{font:20px/1 "Lilita One",sans-serif;padding:6px 10px;border:2px solid var(--dark);border-radius:8px;box-shadow:2px 2px 0 var(--dark);justify-self:start;color:var(--dark)}
+.item p{margin:0;font-size:15px;line-height:1.35;color:#3b342b}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px 14px;border-top:2px solid var(--dark)}
+.code{flex:1;height:44px;background:repeating-linear-gradient(90deg,var(--dark) 0 2px,transparent 2px 4px,var(--dark) 4px 7px,transparent 7px 9px,var(--dark) 9px 10px,transparent 10px 13px)}
+.tap{font:600 13px "JetBrains Mono",monospace;background:var(--yel);border:2px solid var(--dark);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.back .body{padding:16px;display:grid;gap:12px;flex:1;align-content:start}
+.back dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px}
+.back dt{font:600 13px "JetBrains Mono",monospace;color:#6b6152;padding-top:3px}
+.back dd{margin:0;font-weight:600;line-height:1.35}
+.intro{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:500;margin:0 0 22px;text-wrap:balance}
+.wins{display:grid;gap:12px;margin-bottom:26px}
+.win{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;align-items:center;color:var(--dark);border:2px solid var(--dark);border-radius:12px;padding:12px 16px;box-shadow:4px 4px 0 #000;font-size:15px;line-height:1.35}
+.win b{font:22px/1 "Lilita One",sans-serif;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font:600 15px "JetBrains Mono",monospace;text-decoration:none}
+.btn.p{background:var(--yel);color:var(--dark);border-color:var(--dark);box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px)}
+.soc{display:flex;gap:22px;font:14px "JetBrains Mono",monospace}
+/* sections */
+section.s{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h2 span{color:var(--dim)}
+.lead{font-size:18px;color:var(--dim);max-width:62ch;margin:0 0 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:26px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fact b{display:block;font:clamp(28px,3.4vw,36px)/1.05 "Lilita One",sans-serif;color:var(--acc)}
+.fact span{font-size:15px;color:var(--dim)}
+.fig{position:relative;min-height:380px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--dim);margin-top:8px}
+.proj{display:grid;gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px);box-shadow:0 10px 0 -4px #0003}
+.ph{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--yel);color:var(--dark);display:grid;place-items:center;font:18px "Lilita One",sans-serif}
+.ph h3{margin:0;font-size:22px;line-height:1.2}
+.ph .sub{color:var(--dim);font-size:15px}
+.pc ul{margin:14px 0;padding-left:20px}
+.pc li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:13px "JetBrains Mono",monospace;padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:600 14px "JetBrains Mono",monospace}
+.plinks a{text-decoration:none;border-bottom:2px solid var(--yel)}
+.ladder{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
+.co{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.co h3{margin:0;font-size:22px}
+.when{font:13px "JetBrains Mono",monospace;color:var(--dim);white-space:nowrap}
+.rung{margin-top:14px;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.rung.now{background:var(--yel);color:var(--dark);border-color:var(--yel)}
+.rung h4{margin:0 0 4px;font-size:19px}
+.rung ul{margin:8px 0 0;padding-left:20px}.rung li{margin:4px 0}
+.pill{display:inline-block;font:600 12px "JetBrains Mono",monospace;background:var(--dark);color:var(--yel);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.log{list-style:none;margin:22px 0 0;padding:0;border-left:2px dashed var(--line)}
+.log li{position:relative;padding:0 0 18px 22px}
+.log li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--yel)}
+.log .when{display:block}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sk h3{margin:0 0 12px;font:22px "Lilita One",sans-serif;display:inline-block;padding:4px 12px;border-radius:8px;color:var(--dark);border:2px solid var(--dark);box-shadow:2px 2px 0 var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.wingrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:34px}
+.wc{border:2px solid var(--dark);border-radius:16px;padding:20px;color:var(--dark);box-shadow:5px 5px 0 #000}
+.wc b{display:block;font:30px/1.05 "Lilita One",sans-serif;margin-bottom:6px}
+.wc p{margin:0;font-size:15px;line-height:1.45}
+.lead2{display:grid;gap:12px}
+.ld{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ld b{font-size:17px}.ld span{color:var(--dim)}
+@media(max-width:600px){.ld{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:22px 104px minmax(0,1fr);gap:10px}.stk{font-size:17px}}
+.say{text-align:left}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 26px}
+.mail a.big{font:clamp(20px,3.4vw,34px)/1.2 "Archivo Black",sans-serif;text-decoration:none;border-bottom:4px solid var(--yel);overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "JetBrains Mono",monospace;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0;font:13px "JetBrains Mono",monospace;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* floating section sticker */
+.badge{position:fixed;left:max(2vw,12px);bottom:18px;z-index:15;display:flex;align-items:center;gap:8px;background:var(--yel);color:var(--dark);border:2px solid var(--dark);border-radius:12px;padding:8px 14px 8px 8px;font:20px/1 "Lilita One",sans-serif;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.badge.show{opacity:1}
+.badge i{font-style:normal;font:600 12px "JetBrains Mono",monospace;background:var(--dark);color:var(--yel);border-radius:6px;padding:4px 6px}
+@media(max-width:720px){.badge{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.inner{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Back to top">P</a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">/ menu</button>
+  <div class="links" id="links">
+    <a href="#work">projects</a><a href="#exp">experience</a><a href="#skills">skills</a><a href="#wins">wins</a><a href="#contact">contact</a>
+  </div>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <button class="flip" id="label" aria-label="Production label for Piyush Sanjay Gupta. Press to flip for quick facts.">
+    <div class="inner">
+      <div class="face front">
+        <div class="strip"><span>Running in production</span><span>No. 2027-CE</span></div>
+        <div class="row">
+          <div class="cell"><div class="k">Compatible with</div><div class="v">Node.js, PostgreSQL, AWS and YOLOv8</div></div>
+          <div class="cell"><div class="k">Shipping since</div><div class="v">Mar 2025</div></div>
+        </div>
+        <div class="row" style="grid-template-columns:1fr">
+          <div class="cell"><div class="k">Contents</div><div class="name">PIYUSH<br>SANJAY GUPTA</div><div class="role">Backend Engineer · Computer Engineering student</div></div>
+        </div>
+        <div class="inc">
+          <div class="k">Includes</div>
+          <div class="item"><span class="box">✓</span><span class="stk" style="background:var(--yel)">BACKEND</span><p>REST APIs, schemas, queues and payments.</p></div>
+          <div class="item"><span class="box">✓</span><span class="stk" style="background:var(--pink)">DEVOPS</span><p>Docker, EC2, RDS, Caddy and the logs when it breaks.</p></div>
+          <div class="item"><span class="box">✓</span><span class="stk" style="background:var(--cyan)">VISION</span><p>YOLOv8 pipelines on live RTSP camera feeds.</p></div>
+          <div class="item"><span class="box">✓</span><span class="stk" style="background:var(--cream)">TEACHES</span><p>Git and Python workshops for students.</p></div>
+        </div>
+        <div class="bar"><div class="code" aria-hidden="true"></div><span class="tap">tap to flip</span></div>
+      </div>
+      <div class="face back">
+        <div class="strip"><span>Quick facts</span><span>Side B</span></div>
+        <div class="body">
+          <dl>
+            <dt>Now</dt><dd>Backend Engineer Intern, Solminica</dd>
+            <dt>Before</dt><dd>Machine Learning Intern, MavenAI Technologies</dd>
+            <dt>Studying</dt><dd>B.E. Computer Engineering, ViMEET's College of Engineering, University of Mumbai (2023 – 2027)</dd>
+            <dt>CGPA</dt><dd>7.75 through Semester VI</dd>
+            <dt>Based in</dt><dd>Navi Mumbai, Maharashtra</dd>
+            <dt>Open to</dt><dd>SDE, backend, full-stack and AI/ML internships</dd>
+          </dl>
+        </div>
+        <div class="bar"><div class="code" aria-hidden="true"></div><span class="tap">flip back</span></div>
+      </div>
+    </div>
+  </button>
+
+  <div>
+    <p class="intro">I build backends that real customers use: one Node.js API serving a POS, a mobile app and a web store, deployed and kept alive on AWS.</p>
+    <div class="wins">
+      <div class="win" style="background:var(--yel)"><b>Finalist</b><span>Odoo Hackathon</span></div>
+      <div class="win" style="background:var(--pink)"><b>1st Runner-Up</b><span>Tech Aspiria</span></div>
+      <div class="win" style="background:var(--cyan)"><b>Shortlisted</b><span>YUKTI / AICTE APF 2025, among 3,500+ innovators and startups</span></div>
+    </div>
+    <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#contact">Let's talk</a></div>
+    <div class="soc"><a href="https://www.linkedin.com/in/piyush-gupta-9b58462bb/">LinkedIn ↗</a><a href="https://github.com/Piyushgeek-gupta">GitHub ↗</a></div>
+  </div>
+</header>
+
+<section class="s" id="about" data-n="01" data-t="Who I am"><div class="wrap two">
+  <div>
+    <h2>Backend by trade. <span>Production by habit.</span></h2>
+    <p class="lead">I'm Piyush, a Computer Engineering student at ViMEET (University of Mumbai) and a backend engineer intern at Solminica. My code doesn't stop at localhost: I design the schema, write the API, containerise it, put it on AWS and read the logs when something breaks.</p>
+    <p class="lead">Before backend, I built real-time computer vision pipelines with YOLOv8 at MavenAI. On campus I lead the tech team at Google Developer Group and handle industry relations for the Training &amp; Placement Office.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>3 clients</b><span>POS, mobile app and web ordering on one Nookaa backend</span></div>
+    <div class="fact"><b>2 stores</b><span>Nookaa is live on Google Play and the App Store</span></div>
+    <div class="fact"><b>37 models</b><span>in the DealFlow360 Prisma schema</span></div>
+    <div class="fact"><b>2 internships</b><span>backend at Solminica, ML at MavenAI (extended on performance)</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="work" data-n="02" data-t="Things I shipped"><div class="wrap">
+  <h2>Things I shipped.</h2>
+  <div class="two">
+    <div class="proj" id="projList"></div>
+    <div style="position:sticky;top:90px">
+      <div class="fig"><canvas id="cvA" aria-label="Isometric diagram: POS, mobile app and web clients sending requests to one shared PostgreSQL backend"></canvas></div>
+      <p class="cap">Nookaa's shape: three client apps, one Node.js API, one PostgreSQL database on AWS RDS.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="exp" data-n="03" data-t="Where I work"><div class="wrap two">
+  <div>
+    <h2>The climb so far.</h2>
+    <div class="ladder">
+      <div class="co"><h3>Solminica</h3><span class="when">Nov 2025 – Present</span></div>
+      <div class="rung now">
+        <h4>Backend Engineer Intern <span class="pill">Now</span></h4>
+        <ul>
+          <li>Develop and maintain backend services and REST APIs in Node.js for client production applications.</li>
+          <li>Manage development, staging and production environments: configuration, builds, deployments and releases.</li>
+          <li>Debug, integrate and test features with frontend developers; coordinate client requirements in Git branch-based workflows.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ladder">
+      <div class="co"><h3>MavenAI Technologies</h3><span class="when">Mar 2025 – Sep 2025</span></div>
+      <div class="rung">
+        <h4>Machine Learning Intern</h4>
+        <ul>
+          <li>Built real-time YOLOv8 pipelines for CAMEX: PPE compliance, fire detection and multi-person tracking for footfall and sales analytics.</li>
+          <li>Integrated live RTSP camera feeds; owned production model and model API integration. Internship extended on performance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="fig" style="min-height:340px"><canvas id="cvB" aria-label="Isometric bars rising from 2023 to 2026, one per milestone"></canvas></div>
+    <ul class="log">
+      <li><span class="when">Sep 2026</span>Built DealFlow360 with a team of three: outbox workers, realtime layer, approvals and fulfillment.</li>
+      <li><span class="when">Nov 2025</span>Joined Solminica as a Backend Engineer Intern.</li>
+      <li><span class="when">Sep 2025</span>Wrapped up at MavenAI after an extended internship.</li>
+      <li><span class="when">Mar 2025</span>Joined MavenAI as a Machine Learning Intern.</li>
+      <li><span class="when">2023</span>Started B.E. Computer Engineering at ViMEET.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="s" id="skills" data-n="04" data-t="Toolbox"><div class="wrap">
+  <h2>What's in the toolbox.</h2>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section class="s" id="wins" data-n="05" data-t="Wins & leadership"><div class="wrap">
+  <h2>Wins and the people side.</h2>
+  <div class="wingrid">
+    <div class="wc" style="background:var(--yel)"><b>Finalist</b><p>Odoo Hackathon.</p></div>
+    <div class="wc" style="background:var(--pink)"><b>1st Runner-Up</b><p>Tech Aspiria.</p></div>
+    <div class="wc" style="background:var(--cyan)"><b>Shortlisted</b><p>YUKTI Innovation Challenge / AICTE APF 2025: invited to present the FRT innovation at the IIC Regional Meet, among 3,500+ innovators and startups.</p></div>
+  </div>
+  <div class="lead2">
+    <div class="ld"><b>Tech Team Head, Google Developer Group</b><span>Lead technical activities and developer events; run Git and GitHub workshops that teach students version control and collaboration.</span></div>
+    <div class="ld"><b>Industry Relations Head, Training &amp; Placement Office, ViMEET</b><span>Manage industry relations and coordinate industry–academia initiatives between companies, professionals and the college.</span></div>
+    <div class="ld"><b>Python workshops</b><span>Delivered interactive, beginner-friendly Python programming workshops for school students.</span></div>
+  </div>
+</div></section>
+
+<section class="s say" id="contact" data-n="06" data-t="Say hi"><div class="wrap">
+  <h2>Let's connect.</h2>
+  <p class="lead">Hiring for backend, full-stack, SDE or AI/ML internships, or building something that has to run in production? Write to me.</p>
+  <div class="mail">
+    <a class="big" href="mailto:guptapiyush3005@gmail.com">guptapiyush3005@gmail.com</a>
+    <button class="copy" id="copyBtn">Copy email</button>
+  </div>
+  <div class="btns">
+    <a class="btn p" href="https://www.linkedin.com/in/piyush-gupta-9b58462bb/">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/Piyushgeek-gupta">GitHub ↗</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Piyush Sanjay Gupta</span><span>Navi Mumbai, Maharashtra</span></div></footer>
+
+<div class="badge" id="badge" aria-hidden="true"><i id="bn">01</i><span id="bt">Who I am</span></div>
+
+<script>
+{
+const projects=[
+ {n:"01",t:"Nookaa",s:"Production POS & F&B platform · live",
+  b:["Modular Node.js/TypeScript/Express.js backend whose REST APIs serve a Next.js POS, a Flutter customer app and a Flutter web ordering app from one PostgreSQL database.",
+     "Runs on AWS EC2 with Docker Compose, RDS PostgreSQL and S3, behind Caddy with HTTPS and DNS; servers administered through AWS SSM.",
+     "Order lifecycle with QR-based pickup verification, Razorpay webhooks and Pay-at-Store flows; Redis/BullMQ queues for bill delivery with retry and backoff; memberships, Nooks wallet, coupons, XP and ingredient-level inventory."],
+  tags:["Node.js","TypeScript","Express","PostgreSQL","Prisma","Redis","BullMQ","Next.js","Flutter","Docker","AWS"],
+  links:[["nookaa.in","https://nookaa.in"],["Google Play","https://play.google.com/store/apps/details?id=com.rugved.nookaa"],["App Store","https://apps.apple.com/in/app/nookaa-beverages-beyond/id6821075056"]]},
+ {n:"02",t:"DealFlow360",s:"B2B quotation-to-cash platform · team of 3",
+  b:["Core backend modules on a 37-model Prisma/PostgreSQL schema: quotation builder, discount evaluation and risk scoring, multi-step approvals, customer negotiation and multi-warehouse fulfillment.",
+     "Transactional outbox with BullMQ workers: idempotent enqueueing, SKIP LOCKED batch dispatch and exponential backoff when Redis is down.",
+     "Socket.IO realtime layer with role-scoped rooms, session-based authentication, upsell/cross-sell recommendations and a deal-health alert engine."],
+  tags:["Next.js","TypeScript","PostgreSQL","Prisma","Redis","BullMQ","Socket.IO","Zod","Vitest"],
+  links:[["GitHub","https://github.com/rushikeshmalgan/dealflow360-team57"]]},
+ {n:"03",t:"Real-time vision for CAMEX",s:"Computer vision pipelines · at MavenAI",
+  b:["End-to-end YOLOv8 pipelines in Python for PPE compliance detection, fire detection and multi-person tracking for footfall and sales analytics.",
+     "Live RTSP camera feeds into real-time inference, with detection results exposed to application services through model APIs."],
+  tags:["Python","YOLOv8","Object Detection","Multi-Object Tracking","RTSP"],links:[]}
+];
+document.getElementById("projList").innerHTML=projects.map(p=>`<article class="pc"><div class="ph"><span class="num">${p.n}</span><div><h3>${p.t}</h3><div class="sub">${p.s}</div></div></div><ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join("")}</div>${p.links.length?`<div class="plinks">${p.links.map(l=>`<a href="${l[1]}">${l[0]} ↗</a>`).join("")}</div>`:""}</article>`).join("");
+
+const skills=[
+ ["Backend","var(--yel)",["Node.js","Express.js","REST APIs","Prisma ORM","Auth & Authorization","Webhooks","Redis","BullMQ","Socket.IO"]],
+ ["Databases","var(--pink)",["PostgreSQL","AWS RDS","Relational schema design","Migrations","Transactions"]],
+ ["Cloud & DevOps","var(--cyan)",["AWS EC2","S3","Systems Manager","Docker","Docker Compose","Linux","Caddy","Cloudflare","DNS","HTTPS/SSL"]],
+ ["AI / ML","var(--cream)",["YOLOv8","Computer vision","Object detection","Multi-object tracking","RTSP","Real-time video analytics"]],
+ ["Languages","var(--yel)",["Java","Python","JavaScript","TypeScript","SQL"]],
+ ["Frontend & tools","var(--pink)",["React.js","Next.js","Flutter","HTML5","CSS3","Git","GitHub","Postman","Vitest","pgAdmin"]]
+];
+document.getElementById("skillGrid").innerHTML=skills.map(s=>`<div class="sk"><h3 style="background:${s[1]}">${s[0]}</h3><div class="chips">${s[2].map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>`).join("");
+
+const label=document.getElementById("label");
+label.addEventListener("click",()=>label.classList.toggle("on"));
+const mb=document.getElementById("menuBtn"),links=document.getElementById("links");
+mb.addEventListener("click",()=>{const o=links.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
+const cb=document.getElementById("copyBtn");
+cb.addEventListener("click",()=>{navigator.clipboard.writeText("guptapiyush3005@gmail.com").then(()=>{cb.textContent="Copied"},()=>{cb.textContent="Select the address to copy"}).finally(()=>setTimeout(()=>cb.textContent="Copy email",2200))});
+
+/* floating section sticker */
+const badge=document.getElementById("badge"),bn=document.getElementById("bn"),bt=document.getElementById("bt");
+const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){bn.textContent=e.target.dataset.n;bt.textContent=e.target.dataset.t}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section.s").forEach(s=>secObs.observe(s));
+const heroObs=new IntersectionObserver(es=>{badge.classList.toggle("show",!es[0].isIntersecting)},{threshold:.15});
+heroObs.observe(document.getElementById("top"));
+
+/* isometric voxel renderer */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PAL={yel:"#f5c84b",pink:"#f29bb4",cyan:"#5fd0e8",cream:"#efe6cf",mud:"#5a4a3a",stone:"#b9ad94"};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return`rgb(${r},${g},${b})`}
+function cube(c,ox,oy,s,gx,gy,gz,col,h){h=h||1;const x=ox+(gx-gy)*s*.866,y=oy+(gx+gy)*s*.5-gz*s;const t=s*h;
+ c.fillStyle=shade(col,1.08);c.beginPath();c.moveTo(x,y-t);c.lineTo(x+s*.866,y-t+s*.5);c.lineTo(x,y-t+s);c.lineTo(x-s*.866,y-t+s*.5);c.closePath();c.fill();
+ c.fillStyle=shade(col,.82);c.beginPath();c.moveTo(x-s*.866,y-t+s*.5);c.lineTo(x,y-t+s);c.lineTo(x,y+s);c.lineTo(x-s*.866,y+s*.5);c.closePath();c.fill();
+ c.fillStyle=shade(col,.62);c.beginPath();c.moveTo(x+s*.866,y-t+s*.5);c.lineTo(x,y-t+s);c.lineTo(x,y+s);c.lineTo(x+s*.866,y+s*.5);c.closePath();c.fill();
+ c.strokeStyle="rgba(0,0,0,.25)";c.lineWidth=1;c.beginPath();c.moveTo(x,y-t+s);c.lineTo(x,y+s);c.stroke()}
+function setup(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);return{c,W:r.width,H:r.height}}
+function inkColor(){return getComputedStyle(document.body).color}
+function tag(c,x,y,txt,bg){c.font='600 13px "JetBrains Mono",monospace';const w=c.measureText(txt).width+16;c.fillStyle=bg;c.strokeStyle="#1a1714";c.lineWidth=2;c.beginPath();if(c.roundRect)c.roundRect(x-w/2,y-12,w,24,6);else c.rect(x-w/2,y-12,w,24);c.fill();c.stroke();c.fillStyle="#1a1714";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+1)}
+
+/* scene A: three clients feeding one backend */
+const cvA=document.getElementById("cvA");
+const clients=[{n:"POS",g:[-6,0],col:PAL.yel},{n:"Mobile app",g:[0,-6],col:PAL.pink},{n:"Web ordering",g:[6,0],col:PAL.cyan}];
+const isClient=(gx,gy)=>clients.some(k=>k.g[0]===gx&&k.g[1]===gy);
+function drawA(time){const{c,W,H}=setup(cvA);const s=Math.min(W/14,H/12),ox=W/2,oy=H*.6;const items=[];
+ for(let gx=-7;gx<=6;gx++)for(let gy=-7;gy<=6;gy++){const onPath=(gy===0&&gx!==0)||(gx===0&&gy<0);if(isClient(gx,gy))continue;if(onPath||(Math.abs(gx)<=1&&Math.abs(gy)<=1))items.push([gx,gy,0,onPath?PAL.mud:PAL.stone,.35])}
+ for(let z=0;z<5;z++)items.push([0,0,.35+z,z===4?PAL.cream:PAL.stone,1]);
+ clients.forEach(k=>{const[gx,gy]=k.g;items.push([gx,gy,0,k.col,1],[gx,gy,1,k.col,1])});
+ const ph=reduce?0:(time/1600)%1;
+ clients.forEach((k,i)=>{const p=(ph+i/3)%1,[gx,gy]=k.g,f=1-p;items.push([gx*f,gy*f,.4,k.col,.5])});
+ items.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]);
+ items.forEach(i=>cube(c,ox,oy,s,i[0],i[1],i[2],i[3],i[4]));
+ const lab=(gx,gy,gz,t,bg)=>tag(c,ox+(gx-gy)*s*.866,oy+(gx+gy)*s*.5-gz*s-s*.6,t,bg);
+ clients.forEach(k=>lab(k.g[0],k.g[1],2.6,k.n,k.col));
+ tag(c,ox+(-2)*s*.866,oy+2*s*.5+s*2.2,"Node.js API + PostgreSQL","#efe6cf")}
+
+/* scene B: rising bars */
+const cvB=document.getElementById("cvB");
+const steps=[{y:"2023",h:2,col:PAL.mud},{y:"Mar '25",h:4,col:PAL.stone},{y:"Nov '25",h:6,col:PAL.cream},{y:"2026",h:8,col:PAL.yel}];
+let bStart=null;
+function drawB(time){const{c,W,H}=setup(cvB);const s=Math.min(W/13,H/13),ox=W/2+1.73*s,oy=H-3*s;
+ if(bStart===null)bStart=time;const k=reduce?1:Math.min(1,(time-bStart)/1400);const e=1-(1-k)**3;
+ const items=[];steps.forEach((st,i)=>{const gx=i*2-3,gy=3-i*2+2;const hh=st.h*e;for(let z=0;z<Math.ceil(hh);z++){items.push([gx,gy,z,st.col,Math.min(1,hh-z)])}});
+ items.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]);items.forEach(i=>cube(c,ox,oy,s,i[0],i[1],i[2],i[3],i[4]));
+ c.fillStyle=inkColor();c.font='600 13px "JetBrains Mono",monospace';c.textAlign="center";c.textBaseline="top";
+ steps.forEach((st,i)=>{const gx=i*2-3,gy=3-i*2+2;c.fillText(st.y,ox+(gx-gy)*s*.866,oy+(gx+gy)*s*.5+s*1.4)});
+ return k<1}
+
+let visA=false,visB=false,raf=null;
+function loop(t){let more=false;if(visA){drawA(t);more=!reduce}if(visB){if(drawB(t))more=true}raf=more?requestAnimationFrame(loop):null}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+const visObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===cvA)visA=e.isIntersecting;if(e.target===cvB){visB=e.isIntersecting;if(!visB)bStart=null}});kick()},{threshold:.1});
+visObs.observe(cvA);visObs.observe(cvB);
+const sizeObs=new ResizeObserver(()=>{const t=performance.now();drawA(t);bStart=bStart??t-2000;drawB(t)});
+sizeObs.observe(cvA);sizeObs.observe(cvB);
+document.fonts&&document.fonts.ready.then(()=>{const t=performance.now();drawA(t);bStart=bStart??t-2000;drawB(t)});
+}
+</script>
+</body>
+</html>
